@@ -1,0 +1,38 @@
+{
+  "name": "Browser Helper",
+  "description": "浏览器辅助工具",
+  "version": "1.0.0",
+  "main": "index.html",
+  "preload": "index.js",
+  "logo": "logo.png",
+  "features": [
+    {
+      "code": "chrome-copy-url",
+      "explain": "复制网页链接",
+      "icon": "url.png",
+      "cmds": [
+        {
+          "type": "window",
+          "label": "复制网页链接",
+          "match": {
+            "app": ["Google Chrome.app"]
+          }
+        }
+      ]
+    },
+    {
+      "code": "chrome-copy-title-url",
+      "explain": "复制网页标题和链接",
+      "icon": "url.png",
+      "cmds": [
+        {
+          "type": "window",
+          "label": "复制网页标题和链接",
+          "match": {
+            "app": ["Google Chrome.app"]
+          }
+        }
+      ]
+    }
+  ]
+}

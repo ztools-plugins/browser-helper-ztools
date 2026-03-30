@@ -1,0 +1,7 @@
+{
+  "name": "browser-helper-ztools",
+  "version": "1.0.0",
+  "description": "Browser helper for ztools",
+  "main": "index.js",
+  "dependencies": {}
+}
