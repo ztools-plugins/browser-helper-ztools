@@ -1,10 +1,11 @@
 {
-  "name": "Browser Helper",
+  "name": "browser-helper",
+  "title": "浏览器助手",
   "description": "浏览器辅助工具",
   "version": "1.0.0",
   "main": "index.html",
   "preload": "index.js",
-  "logo": "logo.png",
+  "logo": "logo.svg",
   "features": [
     {
       "code": "chrome-copy-url",
