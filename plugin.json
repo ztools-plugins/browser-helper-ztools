@@ -15,7 +15,7 @@
           "type": "window",
           "label": "复制网页链接",
           "match": {
-            "app": ["Google Chrome.app"]
+            "app": ["Google Chrome.app", "Microsoft Edge.app"]
           }
         }
       ]
@@ -29,7 +29,7 @@
           "type": "window",
           "label": "复制网页标题和链接",
           "match": {
-            "app": ["Google Chrome.app"]
+            "app": ["Google Chrome.app", "Microsoft Edge.app"]
           }
         }
       ]

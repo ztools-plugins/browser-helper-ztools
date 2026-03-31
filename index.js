@@ -4,13 +4,21 @@ const { exec } = require('child_process')
 const ytools = window.utools || window.ztools
 // ytools end
 
+function getBrowserAppName(app) {
+  if (app === 'Microsoft Edge.app') {
+    return 'Microsoft Edge'
+  }
+  return 'Google Chrome'
+}
+
 ytools.onPluginEnter((action) => {
-  const { code, type, payload, optional } = action
+  console.log('onPluginEnter/action', action)
+  const { code, payload } = action
+  const browserApp = getBrowserAppName(payload.app)
 
   if (code === 'chrome-copy-url') {
-    // 使用 AppleScript 获取 Chrome 当前活动标签页的 URL
     const appleScript = `
-tell application "Google Chrome"
+tell application "${browserApp}"
 set activeURL to URL of active tab of front window
 return activeURL
 end tell
@@ -26,7 +34,6 @@ end tell
         return
       }
 
-      // 获取 URL 成功，复制到剪贴板
       const url = stdout.trim()
       if (url) {
         ytools.copyText(url)
@@ -39,9 +46,8 @@ end tell
     })
   }
   else if (code === 'chrome-copy-title-url') {
-    // 使用 AppleScript 获取 Chrome 当前活动标签页的标题和 URL
     const appleScript = `
-tell application "Google Chrome"
+tell application "${browserApp}"
 set activeTitle to title of active tab of front window
 set activeURL to URL of active tab of front window
 return activeTitle & "\n" & activeURL
